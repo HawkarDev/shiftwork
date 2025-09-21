@@ -17,8 +17,9 @@ class ShiftService {
           },
         },
       );
+      const data = this._processApiResponse(response);
 
-      return this._processApiResponse(response);
+      return data.length > 0 ? data : this._getFallbackData();
     } catch (error) {
       console.error('API Error:', error);
       return this._getFallbackData();
