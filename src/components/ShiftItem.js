@@ -76,8 +76,9 @@ const ShiftItem = memo(({ shift, onPress }) => {
         </View>
 
         <Text style={styles.workType}>
-          {shift.workTypes?.map(type => type.name).join(', ') ||
-            'Тип работы не указан'}
+          {Array.isArray(shift.workTypes)
+            ? shift.workTypes.map(type => type.name).join(', ')
+            : shift.workTypes || 'Тип работы не указан'}
         </Text>
 
         <View style={styles.footer}>

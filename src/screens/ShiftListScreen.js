@@ -66,7 +66,6 @@ const ShiftListScreen = observer(({ navigation }) => {
         </Text>
       </View>
 
-      {/* УБИРАЕМ ScrollView и используем только FlatList */}
       <ShiftList
         navigation={navigation}
         refreshControl={
